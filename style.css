@@ -1,0 +1,201 @@
+/*
+ * The look of the app (docs/DESIGN.md): the morning colours, one typeface, the
+ * hills. With the phone in Dark Mode, the night colours. Nothing here is loaded
+ * from another server: the font files are in /fonts.
+ */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque_500Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque_800ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --sky: #FFD84D;
+  --ink: #1A1813;
+  --ink-soft: #4D4520;
+  --hill-back: #F6BC1E;
+  --hill-front: #EDA90B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #121A33;
+    --ink: #F2EFE6;
+    --ink-soft: #B9C0D6;
+    --hill-back: #0C1329;
+    --hill-front: #080D1E;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+header,
+main {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+header {
+  padding-top: 28px;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 56px;
+  overflow-wrap: break-word;
+}
+
+.back {
+  display: inline-block;
+}
+
+.back img {
+  display: block;
+  border-radius: 13px;
+}
+
+.icon {
+  display: block;
+  margin-top: 28px;
+  border-radius: 25px;
+}
+
+h1 {
+  margin: 24px 0 8px;
+  font-weight: 800;
+  font-size: 2.125rem;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+
+h2 {
+  margin: 40px 0 8px;
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+p,
+ul {
+  margin: 0 0 16px;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The date under the heading of the two legal pages. */
+.privacy h1 + p,
+.terms h1 + p {
+  color: var(--ink-soft);
+}
+
+/* A line of links: each one tall enough for a finger. At 17 the three fit on one line of an iPhone. */
+.links {
+  margin-top: 32px;
+  font-size: 1.0625rem;
+}
+
+.links a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.home h1 {
+  margin-top: 28px;
+  font-size: 2.9375rem;
+  line-height: 1;
+  letter-spacing: -1.2px;
+}
+
+.home h1 + p {
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+}
+
+.hills {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  flex: none;
+}
+
+.hill {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hill.back {
+  left: -25%;
+  top: 28px;
+  width: 95%;
+  height: 260px;
+  background: var(--hill-back);
+}
+
+.hill.front {
+  right: -30%;
+  top: 52px;
+  width: 115%;
+  height: 280px;
+  background: var(--hill-front);
+}
